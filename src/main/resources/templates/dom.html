@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Domestic Flights - AirSky</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to bottom, #09c8de, #ffffff);
+            color: #333;
+        }
+        header {
+            display: flex;
+            align-items: center;
+            background: #fff;
+            padding: 15px 20px;
+            box-shadow: 0px 2px 5px rgba(0,0,0,0.1);
+        }
+        header img { width: 40px; margin-right: 10px; }
+        header h1 { font-size: 24px; color: #1a237e; margin: 0; }
+        .user-bar {
+            display: flex;
+            justify-content: flex-end;
+            background: #35038c;
+            padding: 10px 20px;
+        }
+        .user-bar a {
+            color: #fff; text-decoration: none; font-weight: bold; margin-left: 20px;
+        }
+        .user-bar a:hover { text-decoration: underline; }
+        .dropdown { display:inline-block; position:relative; margin-left:15px; }
+        .dropbtn { color: rgb(18, 163, 189); padding:8px 14px; border:none; border-radius:6px; cursor:pointer; }
+        .dropdown-content {
+            display:none; position:absolute; right:0;
+            background-color:rgb(10, 151, 170);
+            min-width:160px; box-shadow:0px 2px 6px rgba(0,0,0,0.2);
+            border-radius:6px; z-index:1;
+        }
+        .dropdown-content a { display:block; color:#01414c; padding:10px; text-decoration:none; }
+        .dropdown-content a:hover { background-color:#108dac; }
+        .dropdown:hover .dropdown-content { display:block; }
+      .whower {
+        background: linear-gradient(to bottom, #09c8de, #ffffff);
+    display: flex;                  /* Enables side-by-side layout */
+    justify-content: space-between; /* Space between text and image */
+    align-items: flex-start;        /* Align items at the top */
+    max-width: 1000px;
+    margin: 60px auto;
+    padding: 40px;
+<!--    background: #ffffff;-->
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    gap: 30px; /* spacing between text and image */
+}
+
+.whower-content {
+    flex: 2; /* Take more space */
+}
+
+.whower-img {
+    flex: 1; /* Take less space */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.whower-img img {
+    max-width: 100%;
+    border-radius: 10px;
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+}
+
+        .airport-list { list-style-type: none; padding: 0; }
+        .airport-list li {
+            background: #f5faff;
+            margin-bottom: 10px;
+            padding: 12px;
+            border-radius: 8px;
+            border-left: 5px solid #09c8de;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div style="display:flex; align-items:center;">
+        <img th:src="@{/pLANE.jpg}" alt="Logo">
+        <h1>AirSky Airline Management System</h1>
+    </div>
+</header>
+
+<div class="user-bar">
+    <div style="margin-right:auto;">
+        <a th:href="@{/home}">Home</a>
+    </div>
+    <a th:href="@{/RG}">Register</a>
+    <a th:href="@{/lg}">Login</a>
+    <a th:href="@{/LM}">Learn More</a>
+    <div class="dropdown">
+        <button class="dropbtn">Routes</button>
+        <div class="dropdown-content">
+
+            <a th:href="@{/routes/domestic}">Domestic</a>
+            <a th:href="@{/routes/international}">International</a>
+        </div>
+    </div>
+</div>
+
+<section class="whower">
+    <div class="whower-content">
+        <h2>Domestic Airports</h2>
+        <p>Our airline operates flights to the following airports across the country:</p>
+        <ul class="airport-list">
+            <li><a th:href="@{/routes/domestic/dhaka}" style="text-decoration:none; color:#333;">Dhaka – Hazrat Shahjalal International Airport (DAC)</a></li>
+            <li><a th:href="@{/routes/domestic/chittagong}" style="text-decoration:none; color:#333;">Chittagong – Shah Amanat International Airport (CGP)</a></li>
+            <li><a th:href="@{/routes/domestic/sylhet}" style="text-decoration:none; color:#333;">Sylhet – Osmani International Airport (ZYL)</a></li>
+            <li><a th:href="@{/routes/domestic/coxsbazar}" style="text-decoration:none; color:#333;">Cox’s Bazar Airport (CXB)</a></li>
+            <li><a th:href="@{/routes/domestic/jessore}" style="text-decoration:none; color:#333;">Jessore Airport (JSR)</a></li>
+        </ul>
+    </div>
+
+    <div class="whower-img">
+        <img th:src="@{/route.jpg}" alt="Domestic Flights" >
+<!--        <img th:src="@{pLANE.jpg}" alt="Logo">-->
+
+    </div>
+</section>
+
+
+</body>
+</html>

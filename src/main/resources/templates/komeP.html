@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Airline Management System</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to bottom, #09c8de, #ffffff);
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #fff;
+            padding: 15px 20px;
+            box-shadow: 0px 2px 5px rgba(0,0,0,0.1);
+        }
+        header img {
+            width: 50px;
+            margin-right: 10px;
+        }
+        header h1 {
+            font-size: 24px;
+            color: #1a237e;
+            margin: 0;
+        }
+
+        /* User bar */
+        .user-bar {
+            display: flex;
+            justify-content: flex-end;
+            background: #35038c;
+            padding: 10px 20px;
+            align-items: center;
+        }
+        .user-bar a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            margin-left: 20px;
+        }
+        .user-bar a:hover {
+            text-decoration: underline;
+        }
+
+        /* Dropdown */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+            margin-left: 20px;
+        }
+        .dropbtn {
+            background-color: #f9a825;
+            color: white;
+            padding: 10px 16px;
+            font-size: 14px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .dropbtn:hover {
+            background-color: #e68900;
+        }
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            background-color: #fff;
+            min-width: 180px;
+            box-shadow: 0px 2px 6px rgba(0,0,0,0.2);
+            border-radius: 6px;
+            z-index: 1;
+        }
+        .dropdown-content a {
+            display: block;
+            color: #1a237e;
+            padding: 12px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .dropdown-content a:hover {
+            background-color: #eef6f8;
+        }
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 40px 20px;
+        }
+        .hero h1 {
+            font-size: 32px;
+            color: #1a237e;
+        }
+        .hero h2 {
+            font-size: 24px;
+            margin-top: 10px;
+            color: #283593;
+        }
+        .hero p {
+            margin: 10px 0 30px;
+            font-size: 16px;
+        }
+
+        /* Booking Box */
+        .booking-box {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+            width: 90%;
+            max-width: 500px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+        .tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+        .tabs button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            background: #17037d;
+            color: #fff;
+            border-radius: 8px 8px 0 0;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 5px;
+            color: #444;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+        .btn {
+            background: #f9a825;
+            color: white;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background: #e68900;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+    <div style="display:flex; align-items:center;">
+        <img th:src="@{pLANE.jpg}" alt="Logo">
+        <h1>AirSky Airline Management System</h1>
+    </div>
+</header>
+
+<!-- User Bar -->
+<div class="user-bar">
+    <div style="margin-right:auto;">
+        <a th:href="@{/home}">Home</a>
+    </div>
+    <a th:href="@{/RG}">Register</a>
+    <a th:href="@{/lg}">Login</a>
+    <a th:href="@{/LM}">Learn More</a>
+
+    <!-- Dropdown -->
+    <div class="dropdown">
+        <button class="dropbtn">Routes ✈</button>
+        <div class="dropdown-content">
+            <a th:href="@{/routes/domestic}">Domestic</a>
+            <a th:href="@{/routes/international}">International</a>
+        </div>
+    </div>
+</div>
+
+<!-- Hero -->
+<div class="hero">
+    <h1>A NEW STAR</h1>
+    <h2>IN YOUR SKYLINE</h2>
+    <p>Enjoy remarkable travel experiences with us.</p>
+</div>
+<!-- Booking Section -->
+<div class="booking-box">
+    <div class="tabs">
+        <button>Book A Flight</button>
+    </div>
+
+    <form th:action="@{/searchFlights}" method="post">
+        <div class="form-group">
+            <label>From</label>
+            <select name="fromCity">
+                <option>Choose City</option>
+                <option>Dhaka</option>
+                <option>Chittagong</option>
+                <option>Sylhet</option>
+                <option>Jessore</option>
+                <option>Cox's Bazar</option>
+                <option>Singapore</option>
+                <option>Dubai</option>
+                <option>Newyork</option>
+                <option>London</option>
+                <option>Bangkok</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>To</label>
+            <select name="toCity">
+                <option>Choose City</option>
+                <option>Dhaka</option>
+                <option>Chittagong</option>
+                <option>Sylhet</option>
+                <option>Jessore</option>
+                <option>Cox's Bazar</option>
+                <option>Singapore</option>
+                <option>Dubai</option>
+                <option>Newyork</option>
+                <option>London</option>
+                <option>Bangkok</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Trip</label>
+            <select name="tripType">
+                <option>Round Trip</option>
+                <option>One Way</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Depart</label>
+         <input type="date"
+                   th:min="${#temporals.format(T(java.time.LocalDate).now(), 'yyyy-MM-dd')}"
+                   th:value="${#temporals.format(T(java.time.LocalDate).now(), 'yyyy-MM-dd')}">
+
+        </div>
+
+        <div class="form-group">
+            <label>Return</label>
+<input type="date"
+                   th:min="${#temporals.format(T(java.time.LocalDate).now(), 'yyyy-MM-dd')}"
+                   th:value="${#temporals.format(T(java.time.LocalDate).now(), 'yyyy-MM-dd')}">
+
+        </div>
+
+        <button type="submit" class="btn">Search Flights</button>
+    </form>
+</div>
+
+<!--<script th:inline="javascript">-->
+
+<!--    const today = new Date().toISOString().split('T')[0];-->
+<!--    const departInput = document.getElementById('departDate');-->
+<!--    const returnInput = document.getElementById('returnDate');-->
+
+<!--    departInput.min = today;-->
+<!--    returnInput.min = today;-->
+
+<!--    departInput.addEventListener('change', () => {-->
+<!--        returnInput.min = departInput.value;-->
+<!--    });-->
+
+<!--</script>-->
+</body>
+</html>

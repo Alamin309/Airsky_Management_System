@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Airline Management System</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to bottom, #09c8de, #ffffff);
+            color: #333;
+        }
+
+        /* Header & Navbar */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #fff;
+            padding: 15px 20px;
+            box-shadow: 0px 2px 5px rgba(0,0,0,0.1);
+        }
+        header img {
+            width: 40px;
+            margin-right: 10px;
+        }
+        header h1 {
+            font-size: 24px;
+            color: #1a237e;
+            margin: 0;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+        nav ul li {
+            position: relative;
+        }
+        nav ul li a {
+            text-decoration: none;
+            color: #1a237e;
+            font-weight: bold;
+            padding: 10px 15px;
+            display: block;
+        }
+        nav ul li a:hover {
+            background: #17037d;
+            color: #fff;
+            border-radius: 4px;
+        }
+
+        /* Dropdown menu */
+        nav ul li ul {
+            display: none;
+            position: absolute;
+            top: 40px;
+            left: 0;
+            background: #17037d;
+            padding: 0;
+            border-radius: 4px;
+            min-width: 180px;
+            z-index: 1000;
+        }
+        nav ul li:hover ul {
+            display: block;
+        }
+        nav ul li ul li a {
+            color: #fff;
+            padding: 10px 15px;
+        }
+        nav ul li ul li a:hover {
+            background: #35038c;
+        }
+
+        /* User bar */
+        .user-bar {
+            display: flex;
+            justify-content: flex-end;
+            background: #35038c;
+            padding: 10px 20px;
+        }
+        .dropdown {
+        display: inline-block;
+        position: relative;
+        margin-left: 15px;
+    }
+
+    .dropbtn {
+        /* background-color: #01414c; */
+        color: rgb(18, 163, 189);
+        padding: 8px 14px;
+        font-size: 14px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background-color 0.3s;
+    }
+
+    .dropbtn:hover {
+        background-color: #037d92;
+    }
+
+    .dropdown-content {
+        display: none;
+        position: absolute;
+        right: 0;
+        background-color: rgb(10, 151, 170);
+        min-width: 160px;
+        box-shadow: 0px 2px 6px rgba(0,0,0,0.2);
+        border-radius: 6px;
+        z-index: 1;
+    }
+
+    .dropdown-content a {
+        display: block;
+        color: #01414c;
+        padding: 10px;
+        text-decoration: none;
+        font-size: 14px;
+    }
+
+    .dropdown-content a:hover {
+        background-color: #108dac;
+    }
+
+    /* Show dropdown on hover */
+    .dropdown:hover .dropdown-content {
+        display: block;
+    }
+        .user-bar a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            margin-left: 20px;
+        }
+        .user-bar a:hover {
+            text-decoration: underline;
+        }
+
+    .whower {
+        max-width: 900px;
+        margin: 60px auto;
+        padding: 40px;
+        background: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+    }
+
+    .whower h2 {
+        font-size: 28px;
+        color: #1a237e;
+        margin-bottom: 15px;
+        border-bottom: 2px solid #09c8de;
+        padding-bottom: 5px;
+    }
+
+    .whower p {
+        font-size: 16px;
+        color: #444;
+        margin-bottom: 30px;
+    }
+
+    .whower ul {
+        list-style-type: disc;
+        padding-left: 25px;
+    }
+
+    .whower ul li {
+        font-size: 16px;
+        color: #333;
+        margin-bottom: 10px;
+        transition: color 0.3s ease;
+    }
+
+    .whower ul li:hover {
+        color: #09c8de;
+    }
+
+    </style>
+</head>
+<body>
+
+<!-- Header with Logo and Navbar -->
+<header>
+    <div style="display:flex; align-items:center;">
+        <img src="pLANE.jpg" alt="Logo">
+        <h1>AirSky Airline Management System</h1>
+    </div>
+
+</header>
+
+<!-- User Bar -->
+<div class="user-bar">
+    <div style="margin-right:auto;">
+        <a th:href="@{/home}">Home</a>
+    </div>
+    <a th:href="@{/RG}">Register</a>
+    <a th:href="@{/lg}">Login</a>
+    <a th:href="@{/LM}">Learn More</a>
+
+    <!-- Dropdown -->
+<!--    <div class="dropdown">-->
+<!--        <button class="dropbtn">Select Route</button>-->
+<!--        <div class="dropdown-content">-->
+<!--            <a href="#">Domestic</a>-->
+<!--            <a href="#">International</a>-->
+<!--        </div>-->
+<!--    </div>-->
+</div>
+
+<section class="whower">
+    <h2>Who We Are</h2>
+    <p>AirSky is committed to providing exceptional airline management services with seamless booking, secure travel, and modern experiences for every passenger.</p>
+
+    <h2>Our Services</h2>
+    <ul>
+        <li>Domestic & International Flight Management</li>
+        <li>Quick Online Booking</li>
+        <li>Secure Payment Systems</li>
+        <li>24/7 Customer Support</li>
+    </ul>
+</section>
+
+
+
+
+
+
+</body>
+</html>

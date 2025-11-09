@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>International Flights - AirSky</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to bottom, #09c8de, #ffffff);
+            color: #333;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            background: #fff;
+            padding: 15px 20px;
+            box-shadow: 0px 2px 5px rgba(0,0,0,0.1);
+        }
+
+        header img { width: 40px; margin-right: 10px; }
+        header h1 { font-size: 24px; color: #1a237e; margin: 0; }
+
+        .user-bar {
+            display: flex;
+            justify-content: flex-end;
+            background: #35038c;
+            padding: 10px 20px;
+        }
+
+        .user-bar a {
+            color: #fff; text-decoration: none; font-weight: bold; margin-left: 20px;
+        }
+
+        .user-bar a:hover { text-decoration: underline; }
+
+        .dropdown { display:inline-block; position:relative; margin-left:15px; }
+
+        .dropbtn {
+            color: rgb(18, 163, 189);
+            padding:8px 14px;
+            border:none;
+            border-radius:6px;
+            cursor:pointer;
+        }
+
+        .dropdown-content {
+            display:none;
+            position:absolute;
+            right:0;
+            background-color:rgb(10, 151, 170);
+            min-width:160px;
+            box-shadow:0px 2px 6px rgba(0,0,0,0.2);
+            border-radius:6px;
+            z-index:1;
+        }
+
+        .dropdown-content a {
+            display:block;
+            color:#01414c;
+            padding:10px;
+            text-decoration:none;
+        }
+
+        .dropdown-content a:hover {
+            background-color:#108dac;
+        }
+
+        .dropdown:hover .dropdown-content { display:block; }
+
+        /* ✅ Main section container */
+        .whower {
+            max-width: 1000px;
+            margin: 60px auto;
+            padding: 40px;
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.1);
+            text-align: center; /* centers text and image */
+        }
+
+        .whower h2 {
+            font-size: 30px;
+            color: #1a237e;
+            margin-bottom: 15px;
+            border-bottom: 3px solid #09c8de;
+            padding-bottom: 5px;
+        }
+
+        .airport-list {
+            list-style-type: none;
+            padding: 0;
+            text-align: left;
+            max-width: 600px;
+            margin: 0 auto 30px auto;
+        }
+
+        .airport-list li {
+            background: #f5faff;
+            margin-bottom: 10px;
+            padding: 12px;
+            border-radius: 8px;
+            border-left: 5px solid #09c8de;
+            font-size: 16px;
+        }
+
+        /* ✅ Image styling */
+        .whower-img img {
+            width: 80%;              /* scales image to 80% of container width */
+            max-width: 600px;        /* caps the size for large screens */
+            border-radius: 12px;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .whower-img img:hover {
+            transform: scale(1.05);  /* slight zoom on hover */
+        }
+
+        @media (max-width: 600px) {
+            .whower {
+                padding: 20px;
+            }
+
+            .whower-img img {
+                width: 100%;
+                max-width: 100%;
+            }
+        }
+    </style>
+
+</head>
+<body>
+
+<header>
+    <div style="display:flex; align-items:center;">
+        <img th:src="@{/pLANE.jpg}" alt="Logo">
+        <h1>AirSky Airline Management System</h1>
+    </div>
+</header>
+
+<div class="user-bar">
+    <div style="margin-right:auto;">
+        <a th:href="@{/home}">Home</a>
+    </div>
+    <a th:href="@{/RG}">Register</a>
+    <a th:href="@{/lg}">Login</a>
+    <a th:href="@{/LM}">Learn More</a>
+    <div class="dropdown">
+        <button class="dropbtn">Routes</button>
+        <div class="dropdown-content">
+
+            <a th:href="@{/routes/domestic}">Domestic</a>
+            <a th:href="@{/routes/international}">International</a>
+        </div>
+    </div>
+</div>
+
+<section class="whower">
+    <h2>International Airports</h2>
+    <p>AirSky connects you to major international destinations. Our flights land at the following airports:</p>
+    <ul class="airport-list">
+        <li><a th:href="@{/routes/international/singapore}" style="text-decoration:none; color:#333;">Singapore – Changi Airport (SIN)</a></li>
+        <li><a th:href="@{/routes/international/dubai}" style="text-decoration:none; color:#333;">Dubai – Dubai International Airport (DXB)</a></li>
+        <li><a th:href="@{/routes/international/london}" style="text-decoration:none; color:#333;">London – Heathrow Airport (LHR)</a></li>
+        <li><a th:href="@{/routes/international/newyork}" style="text-decoration:none; color:#333;">New York – John F. Kennedy International Airport (JFK)</a></li>
+        <li><a th:href="@{/routes/international/bangkok}" style="text-decoration:none; color:#333;">Bangkok – Suvarnabhumi Airport (BKK)</a></li>
+    </ul>
+<!--    <div class="whower-img">-->
+<!--        <img th:src="@{/world.png}" alt="Domestic Flights" >-->
+<!--        &lt;!&ndash;        <img th:src="@{pLANE.jpg}" alt="Logo">&ndash;&gt;-->
+
+<!--    </div>-->
+</section>
+
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dhaka Routes - AirSky</title>
+    <style>
+        body {font-family: Arial, sans-serif; background: #f5faff; margin: 0; padding: 20px;}
+        header {background: #fff; padding: 15px; font-size: 22px; color: #1a237e; box-shadow: 0 2px 5px rgba(0,0,0,0.1);}
+        h1 {text-align:center; color:#1a237e;}
+        .route-container {display:grid; grid-template-columns:repeat(auto-fit,minmax(350px,1fr)); gap:20px; margin-top:30px;}
+        .route-card {background:#fff; padding:20px; border-radius:12px; box-shadow:0 3px 8px rgba(0,0,0,0.1);}
+        .route-header {display:flex; justify-content:space-between; align-items:center;}
+        .route-header h2 {margin:0;}
+        .fare {color:#00796b; font-weight:bold; font-size:20px;}
+        .details {margin-top:10px; color:#444;}
+        .seats {color:#d32f2f; margin-top:6px;}
+        .book-btn {margin-top:15px; background:#f9a825; color:#fff; border:none; padding:10px; border-radius:6px; cursor:pointer; width:100%;}
+        .book-btn:hover {background:#e68900;}
+    </style>
+</head>
+<body>
+
+<header>✈ AirSky — Dhaka (DAC) Departures</header>
+<h1>Available Flights from Dhaka</h1>
+
+<div class="route-container">
+
+    <div class="route-card">
+        <div class="route-header"><h2>DAC ✈ CGP</h2><div class="fare">৳4,899</div></div>
+        <div class="details"><strong>08:00</strong> → <strong>09:15</strong><br>1 hr 15 mins (Non-stop)<br>BG 433 • DHC-8 Dash 8</div>
+        <div class="seats">Only 6 seats left!</div>
+        <button class="book-btn">Book Now</button>
+    </div>
+
+    <div class="route-card">
+        <div class="route-header"><h2>DAC ✈ ZYL</h2><div class="fare">৳5,299</div></div>
+        <div class="details"><strong>10:30</strong> → <strong>11:45</strong><br>1 hr 15 mins (Non-stop)<br>BG 437 • ATR 72</div>
+        <div class="seats">Only 3 seats left!</div>
+        <button class="book-btn">Book Now</button>
+    </div>
+
+    <div class="route-card">
+        <div class="route-header"><h2>DAC ✈ CXB</h2><div class="fare">৳6,699</div></div>
+        <div class="details"><strong>15:30</strong> → <strong>16:45</strong><br>1 hr 15 mins (Non-stop)<br>BG 439 • DHC-8 Dash 8</div>
+        <div class="seats">Only 2 seats left!</div>
+        <button class="book-btn">Book Now</button>
+    </div>
+
+</div>
+</body>
+</html>
